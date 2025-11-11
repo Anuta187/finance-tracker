@@ -1,4 +1,3 @@
-// src/utils/financeCalculations.js
 import { parseISO, isSameMonth } from 'date-fns';
 
 export function getFinancialMetrics(transactions) {

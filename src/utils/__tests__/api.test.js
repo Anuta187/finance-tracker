@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { api, AppError } from '@/api/api'
+import { api, AppError } from '../../api'
 
 const ok = (body, status = 200, headers = { 'content-type': 'application/json' }) =>
   Promise.resolve(new Response(JSON.stringify(body), { status, headers }));

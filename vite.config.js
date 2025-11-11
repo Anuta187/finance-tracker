@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'), // теперь импорт вида "@/..." работает в app и в тестах
+      '@': path.resolve(__dirname, './src'),
     },
   },
   test: {

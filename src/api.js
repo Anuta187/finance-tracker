@@ -1,4 +1,3 @@
-// src/api/api.js
 const API = import.meta.env.VITE_API_URL;
 
 export class AppError extends Error {
@@ -9,7 +8,6 @@ export class AppError extends Error {
   }
 }
 
-// маппинг "технический статус -> понятное сообщение"
 const friendly = (status, text) => {
   if (status === 401) return 'Неверный email или пароль.';
   if (status === 409) return 'Пользователь с таким email уже существует.';
@@ -18,7 +16,6 @@ const friendly = (status, text) => {
   return text || `Ошибка ${status}`;
 };
 
-// единая обёртка над fetch
 export async function api(path, { method = 'GET', body, token } = {}) {
   try {
     const res = await fetch(`${API}${path}`, {
@@ -30,7 +27,6 @@ export async function api(path, { method = 'GET', body, token } = {}) {
       body: body ? JSON.stringify(body) : undefined,
     });
 
-    // читаем как текст и пробуем распарсить JSON
     const text = await res.text();
     const data = text
       ? (() => {
@@ -44,7 +40,6 @@ export async function api(path, { method = 'GET', body, token } = {}) {
     }
     return data;
   } catch (e) {
-    // сетевые ошибки fetch в браузере — это TypeError
     if (e.name === 'TypeError') throw new AppError('Нет соединения с сервером.', 0);
     throw e instanceof AppError ? e : new AppError(e.message || 'Неизвестная ошибка', 0);
   }
