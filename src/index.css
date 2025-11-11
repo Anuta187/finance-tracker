@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* UI-утилиты */
+.metric-card { @apply rounded-2xl shadow p-5 bg-white; }
+.badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium bg-slate-100; }
+.input { @apply w-full rounded-xl border border-slate-200 px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-200; }
+.btn { @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-medium bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-50; }
+
+/* Метрики */
+.metric { @apply rounded-2xl shadow p-5 bg-white flex flex-col gap-1 min-h-[96px]; }
+.metric-title { @apply text-sm text-slate-500; }
+.metric-value {
+  @apply font-semibold leading-none tracking-tight whitespace-nowrap overflow-hidden text-ellipsis;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+.metric-positive { @apply text-emerald-600; }
+.metric-negative { @apply text-rose-600; }
