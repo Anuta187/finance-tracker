@@ -1,16 +1,68 @@
-# React + Vite
+# Finance Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Приложение для учёта финансов. Позволяет фиксировать доходы и расходы, анализировать их по категориям и отслеживать динамику баланса во времени.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Основные возможности
 
-## React Compiler
+* Добавление и удаление транзакций
+* Фильтрация по диапазону дат
+* Расчёт основных метрик: доход, расход, баланс и процент сбережений
+* Диаграмма расходов по категориям 
+* График накопленного баланса по датам
+* Работа в гостевом режиме или через сервер
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+## Технологии
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Область      | Стек                                          |
+| ------------ | --------------------------------------------- |
+| **Frontend** | React, Vite, Tailwind CSS, Chart.js, date-fns |
+| **Тесты**    | Vitest, Testing Library                       |
+| **Backend**  | Node.js, Express                              |
+
+
+### Требования
+
+* Node.js 18+
+* npm / pnpm / yarn
+
+
+## Тестирование
+
+Тесты покрывают:
+
+* Расчётные функции (`src/utils/calculations.js`)
+* API-логику (`src/api`)
+
+
+## Структура проекта
+
+```
+finance-tracker/
+├── server/                 # (Express)
+├── src/
+│   ├── api/               # Работа с API
+│   ├── components/        # UI-компоненты
+│   ├── hooks/             # Пользовательские хуки
+│   └── utils/             # Утилиты и расчёты
+└── package.json
+```
+
+Ключевые функции расчётов: `src/utils/calculations.js`
+
+| Функция                     | Назначение                              |
+| --------------------------- | --------------------------------------- |
+| `calculateBalance()`        | Баланс               |
+| `filterByRange()`           | Фильтрация по датам                     |
+| `groupExpensesByCategory()` | Группировка расходов по категориям      |
+| `metricsInRange()`          | Метрики за период                       |
+| `cashflowSeries()`          | Данные для графика баланса |
+
+
+
+---
+
+
+
+
