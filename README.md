@@ -26,7 +26,40 @@
 
 - Node.js 18+
 - npm / pnpm / yarn
+## 🚀 Быстрый старт
 
+### Предварительные требования
+- Node.js 18+
+- npm, pnpm или yarn
+
+### Установка и запуск
+
+1. Клонируйте репозиторий:
+```bash
+   git clone https://github.com/Anuta187/finance-tracker.git
+   cd finance-tracker
+```
+2. Установите зависимости:
+
+```bash
+npm install
+```
+
+3. Запустите фронтенд:
+
+```bash
+npm run dev
+```
+
+Запустите сервер:
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+После этого приложение будет доступно по адресу http://localhost:5173
 
 ## Тестирование
 
